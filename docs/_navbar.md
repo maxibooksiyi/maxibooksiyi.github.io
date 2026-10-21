@@ -1,5 +1,5 @@
-* [首页](/)
-* 分类
-  * [学习笔记](notes/)
-  * [生活随笔](life/)
-* [GitHub](https://github.com/maxibooksiyi)
+- [首页](/)
+- [文章归档](/archive)
+- [分类](/categories/)
+- [关于我](/about)
+- [GitHub](https://github.com/maxibooksiyi)
