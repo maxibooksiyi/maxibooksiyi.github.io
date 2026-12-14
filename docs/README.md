@@ -2,6 +2,14 @@
 
 | 文章 | 日期 | 分类 | 标签 | 摘要（留空自动摘取） | 封面（可选） |
 | --- | --- | --- | --- | --- | --- |
+| [快速运动场景下IMU辅助的光流跟踪相关工作整理](notes/imu辅助的光流跟踪%28正式%29.md) | 2026-12-05 | 无人机SLAM | 光流 |  |  |
+| [最小3D激光雷达VL53L9CX原理解析](notes/最小3D激光雷达VL53L9CX原理解析.md) | 2026-11-22 | 无人机SLAM |  |  |  |
+| [SLAM Handbook第13章 用深度学习提升SLAM性能](notes/13章Boosting%20SLAM%20with%20Deep%20Learning翻译（完整正式）.md) | 2026-11-17 | 无人机SLAM | 深度学习 |  |  |
+| [无人机俯拍场景下的单目度量深度估计模型MoGe2-Aerial效果测试](notes/无人机俯拍场景下的单目度量深度估计模型MoGe2-Aerial效果测试.md) | 2026-11-16 | 无人机SLAM | 单目深度估计 |  |  |
+| [一个无人机森林场景数据集ForVis及七个视觉惯性SLAM的测评](notes/ForVis用于森林树冠下无人机飞行视觉惯性里程计的实地数据集与基准测试.md) | 2026-10-28 | 无人机SLAM |  |  |  |
+| [给ORBSLAM添加传统光流提升跟踪鲁棒性的十几项工作汇总整理](notes/给ORBSLAM添加传统光流提升跟踪鲁棒性的十几项工作汇总整理.md) | 2026-10-03 | 无人机SLAM | ORBSLAM3、ORBSLAM2、光流 |  |  |
+| [GPS拒止与视觉退化环境下无人机鲁棒视觉SLAM的多范式评估与部署研究论文翻译](notes/GPS拒止与视觉退化环境下无人机鲁棒视觉SLAM的多范式评估与部署研究论文翻译.md) | 2026-09-29 | 无人机SLAM |  |  |  |
+| [对ORBSLAM3的跟踪模块、局部建图模块、回环模块全部实现GPU加速的开源工作:Nitro-SLAM](notes/对ORBSLAM3的跟踪模块、局部建图模块、回环模块全部实现GPU加速的开源工作：Nitro-SLAM.md) | 2026-08-31 | 无人机SLAM | ORBSLAM3、GPU |  |  |
 | [实例讲解SLAM位姿传给PX4前需要如何做坐标系变换——包含MAVROS和uXRCE-DDS两种情形](notes/实例讲解SLAM位姿传给PX4前需要如何做坐标系变换——包含MAVROS和uXRCE-DDS两种情形.md) | 2026-10-29 | mavros | PX4、MAVROS、uXRCE-DDS |  |  |
 | [ORB-SLAM3 中 IMU 初始化时重力方向的确定](notes/ORBSLAM3中IMU初始化时重力方向的确定.md) | 2026-10-21 | 无人机SLAM | ORBSLAM3、初始化 |  |  |
 | [深度学习为何能提升视觉SLAM性能](notes/深度学习为何能提升视觉SLAM性能.md) | 2026-09-11 | 无人机SLAM | 深度学习、SLAM、视觉里程计 |  |  |
@@ -36,3 +44,4 @@
 | [基于mavros源码详解px4-mavros中的ENU NED FLU FRD坐标系及位姿转换](notes/基于mavros源码详解px4-mavros中的ENU%20NED%20FLU%20FRD坐标系及位姿转换.md) | 2025-01-25 | mavros | MAVROS、PX4 |  |  |
 | [通过MAVROS发送command_long类型mavlink消息方式介绍](notes/通过MAVROS发送command_long类型mavlink消息方式介绍.md) | 2025-01-25 | mavlink | MAVLink、MAVROS、PX4 |  |  |
 | [卸载二进制安装的librealsense和realsense-ros命令](notes/卸载二进制安装的librealsense和realsense-ros命令.md) | 2025-01-25 | realsense相机 | librealsense、realsense-ros |  |  |
+| [OKVIS前端匹配流程整理](notes/OKVIS.md) | 2023-11-01 | 无人机SLAM |  |  |  |

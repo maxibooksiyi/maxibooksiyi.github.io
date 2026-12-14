@@ -49,10 +49,12 @@ async function catalog() {
 }
 
 function metadata(p) {
-  return `<div class="meta"><a href="#/categories?category=${encode(p.category)}">${icon('folder')}${esc(p.category)}</a>
+  const category = p.category ? `<a href="#/categories?category=${encode(p.category)}">${icon('folder')}${esc(p.category)}</a>` : '';
+  return `<div class="meta">${category}
     <time>${icon('date')}${esc(p.date)}</time></div>`;
 }
 function tags(p) {
+  if (!p.tags.length) return '';
   return `<div class="tags">${p.tags.map(tag => `<a href="#/categories?tag=${encode(tag)}">${esc(tag)}</a>`).join('')}</div>`;
 }
 function cards(list) {
@@ -106,7 +108,7 @@ function categories(params) {
   const category = params.get('category'), tag = params.get('tag');
   const choices = (label,key,values) => `<div class="filters"><b>${label}</b>${unique(values).map(v =>
     `<a class="${params.get(key) === v ? 'selected' : ''}" href="#/categories?${key}=${encode(v)}">${esc(v)}</a>`).join('')}</div>`;
-  return mainTitle('文章分类') + choices('分类','category',posts.map(p => p.category)) +
+  return mainTitle('文章分类') + choices('分类','category',posts.map(p => p.category).filter(Boolean)) +
     choices('标签','tag',posts.flatMap(p => p.tags)) +
     `<div class="row"><h2>${esc(category || tag || '全部文章')}</h2>${category || tag ? '<a href="#/categories">清除筛选 ×</a>' : ''}</div>` +
     cards(posts.filter(p => (!category || p.category === category) && (!tag || p.tags.includes(tag))));
@@ -263,7 +265,7 @@ async function searchPosts() {
     else remaining.push(p);
   }
   function show(note) {
-    results.innerHTML = [...matches].map(p => `<a href="${esc(p.href)}">${esc(p.title)}<small>${esc(p.date)} · ${esc(p.category)}</small></a>`).join('') +
+    results.innerHTML = [...matches].map(p => `<a href="${esc(p.href)}">${esc(p.title)}<small>${esc([p.date, p.category].filter(Boolean).join(' · '))}</small></a>`).join('') +
       (note ? empty(note) : matches.size ? '' : empty('没有匹配的文章'));
   }
   show(remaining.length ? '正在搜索正文…' : '');
