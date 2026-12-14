@@ -90,7 +90,7 @@ Eigen::Vector3f Preintegrated::GetUpdatedDeltaVelocity()
 
 在分析之前我们需要有IMU预积分的基础知识。  
 
-[](https://foruda.gitee.com/images/1728213570363735823/834e92cd_8668676.png "屏幕截图")
+![](picture/gitee/63df0696ba82ea4ac806.png "屏幕截图")
 首先基于基本的牛顿力学可以推出下面
 
 $$R_{j}=R_{i}\prod_{k=i}^{j-1}Exp((\tilde{w}_{k}-b_{k}^{g}-\eta _{k}^{gd})\Delta t)$$  

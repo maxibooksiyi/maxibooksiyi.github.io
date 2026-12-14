@@ -1,5 +1,0 @@
-- [首页](/)
-- [文章归档](/archive)
-- [分类](/categories/)
-- [关于我](/about)
-- [GitHub](https://github.com/maxibooksiyi)

@@ -1,56 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta
-    name="description"
-    content="马熙的个人博客，记录技术学习、项目实践与生活随笔。"
-  >
-
-  <title>马熙的个人博客</title>
-
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css"
-  >
-</head>
-
-<body>
-  <div id="app">加载中...</div>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="马熙的技术博客，自主无人机 PX4 ROS SLAM 三维重建 路径规划">
+  <title>马熙的技术博客</title>
+  <link rel="icon" href="docs/assets/mark.svg">
   <script>
-    window.$docsify = {
-      name: '马熙的个人博客',
-
-      repo: 'https://github.com/maxibooksiyi/maxibooksiyi.github.io',
-
-      // Markdown 内容统一放在 docs 目录
-      basePath: '/docs/',
-      homepage: 'README.md',
-
-      // 加载 docs/_navbar.md 和 docs/_sidebar.md
-      loadNavbar: true,
-      loadSidebar: true,
-
-      // 自动生成文章标题目录
-      subMaxLevel: 2,
-
-      // 页面切换时返回顶部
-      auto2top: true,
-
-      // 搜索配置
-      search: {
-        paths: 'auto',
-        placeholder: '搜索文章',
-        noData: '没有找到相关文章',
-        depth: 3
-      }
-    };
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light' } catch {}
   </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <link rel="stylesheet" href="docs/assets/blog.css?v=20261214-contacts">
+  <script defer src="docs/assets/vendor/markdown-it.umd.min.js"></script>
+  <script defer src="docs/assets/blog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="bar">
+    <div class="wrap top">
+      <a class="brand" href="#/"><img width="34" height="34" src="docs/assets/mark.svg" alt="">Maxi</a>
+      <nav aria-label="主导航">
+        <a href="#/">首页</a><a href="#/archive">归档</a><a href="#/categories">分类</a><a href="#/about">关于</a>
+      </nav>
+      <div class="actions">
+        <button id="find" aria-label="搜索文章"><span>搜索文章</span><kbd>/</kbd></button>
+        <button id="theme" aria-label="切换主题"></button>
+        <a class="github" href="https://github.com/maxibooksiyi" aria-label="马熙的 GitHub" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <main id="content" tabindex="-1"><p class="wrap status">正在读取文章…</p></main>
+  <noscript>请启用 JavaScript 阅读博客，或<a href="docs/README.md">直接浏览 Markdown 文章索引</a>。</noscript>
+  <footer class="wrap"><span>© 马熙</span><a href="https://github.com/maxibooksiyi/maxibooksiyi.github.io">博客源码 ↗</a></footer>
+  <dialog id="search" aria-label="搜索文章">
+    <form method="dialog"><input type="search" placeholder="搜索标题、标签或正文…" aria-label="搜索关键词" autofocus><button>关闭</button></form>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图"><button aria-label="关闭大图">×</button><img alt=""></dialog>
 </body>
 </html>
