@@ -179,12 +179,15 @@ function loadReader() {
 }
 async function route() {
   const current = ++generation;
+  if (location.hash === '#/') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
   const [raw, query] = location.hash.slice(1).split('?');
   const path = decode(raw || '/').replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(query);
   const post = posts.find(p => '/' + p.path === path || '/' + p.path.slice(0,-3) === path);
   document.querySelectorAll('nav a').forEach(a => {
-    if (a.hash === '#' + path) a.setAttribute('aria-current','page');
+    if ((a.hash || '#/') === '#' + path) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
@@ -200,7 +203,7 @@ async function route() {
     } catch (e) {
       if (generation !== current) return;
       console.error(e);
-      content.innerHTML = `<div class="wrap status">文章加载失败。<a href="${esc(post.url.href)}">查看 Markdown 原文</a> · <a href="#/">返回首页</a></div>`;
+      content.innerHTML = `<div class="wrap status">文章加载失败。<a href="${esc(post.url.href)}">查看 Markdown 原文</a> · <a href="./">返回首页</a></div>`;
     }
   } else if (path === '/' || path === '/README.md') {
     document.title = site;

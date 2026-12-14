@@ -133,7 +133,7 @@ function renderArticle(post,sourceText,section) {
   const index = posts.indexOf(post);
   const adjacent = (p,label) => p ? `<a href="${esc(p.href)}"><small>${label}</small>${esc(p.title)}</a>` : '';
   content.innerHTML = `<div class="wrap reading">
-    <article><a class="back" href="#/">← 返回首页</a>
+    <article><a class="back" href="./">← 返回首页</a>
     <h1>${esc(post.title)}</h1>${metadata(post)}
     ${menu ? `<details><summary>文章目录</summary>${menu}</details>` : ''}
     <div id="text"></div>
