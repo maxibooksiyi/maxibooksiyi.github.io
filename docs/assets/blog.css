@@ -225,6 +225,29 @@ pre code.hljs {background:var(--bg);padding:16px}
 .contacts :is(a,button):is(:hover,:focus-visible) {color:var(--blue)}
 .contacts :is(a,button):is(:hover,:focus-visible) .icon {opacity:1}
 .contacts #copy-status {position:absolute;top:100%;color:var(--blue)}
+
+/* 微信公众号 */
+.contacts .profiles,.contacts .wechat,.wechat-target {display:inline-flex;align-items:center}
+.contacts .profiles {gap:20px}
+.contacts .wechat {justify-self:stretch}
+.wechat-target {flex:1}
+.contacts .wechat>.icon {margin-right:8px}
+.contacts .qr-mark {width:13px;height:13px;opacity:.76}
+.wechat-target button {gap:6px}
+.wechat-target button[aria-expanded=true] {color:var(--blue)}
+#wechat-card {
+  position:absolute;bottom:-14px;left:100%;padding-left:16px;
+  z-index:1;
+}
+#wechat-card img {
+  display:block;box-sizing:content-box;background:#fff;padding:4px;
+  border-radius:12px;box-shadow:0 8px 26px #14376021,0 0 0 1px #1738640d;
+}
+#wechat-card::before {
+  content:"";position:absolute;left:10px;bottom:20px;width:12px;height:12px;
+  transform:rotate(45deg);background:white;border-radius:2px;
+}
+
 @media (max-width:1000px) {
   .contacts {gap:18px}
   .hero .wrap {min-height:310px}
@@ -234,10 +257,17 @@ pre code.hljs {background:var(--bg);padding:16px}
   .contacts {margin-top:28px;flex-direction:column;gap:6px}
   .contacts::before {top:-14px}
   .contacts>div {gap:6px}
-  .contacts>div+div {display:flex;gap:23px}
+  .contacts .profiles {gap:23px}
   .contacts a,.contacts button {min-height:26px}
 }
 @media (max-width:550px) {
   .hero .wrap {min-height:427px}
   .hero canvas {height:42%}
+  .intro {min-width:0}
+  .wechat-target {display:contents}
+  .contacts .wechat {display:flex;flex-wrap:wrap;width:100%}
+  #wechat-card {position:static;flex-basis:100%;padding:10px 0 24px}
+  #wechat-card::before {display:none}
+  .hero .wrap:has(#wechat-card:not([hidden])) {padding-bottom:125px}
+  .hero .wrap:has(#wechat-card:not([hidden])) canvas {height:160px}
 }

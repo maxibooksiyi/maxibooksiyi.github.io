@@ -76,8 +76,17 @@ function home() {
         <button id="qq-group" type="button" title="复制群号" aria-label="复制 QQ 技术交流群群号 960668018"><svg class="icon group" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 8a3.75 3.75 0 1 1-7.5 0a3.75 3.75 0 1 1 7.5 0M3.5 20c0-4.1 3.2-6 7.25-6S18 15.9 18 20M17 4.8c3.6 1 3.6 5.8 0 6.8M19 14.6Q22 16 22 19.5"/></svg>QQ技术交流群&nbsp; 960668018<svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8H19Q21 8 21 10V19Q21 21 19 21H10Q8 21 8 19V10Q8 8 10 8ZM15 5Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15"/></svg></button>
       </div>
       <div>
-        <a href="https://blog.csdn.net/sinat_16643223" target="_blank" rel="noopener noreferrer"><svg class="icon blog" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4.5Q8 3 12 5.5Q16 3 21 4.5V19Q16 17.5 12 20Q8 17.5 3 19ZM12 5.5V20"/></svg>CSDN博客<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a>
-        <a href="https://space.bilibili.com/411814359" target="_blank" rel="noopener noreferrer"><svg class="icon tv" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 2l4 4m6-4-4 4M5 6h14Q22 6 22 9V18Q22 21 19 21H5Q2 21 2 18V9Q2 6 5 6ZM8.5 12v3M15.5 12v3"/></svg>哔哩哔哩<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a>
+        <span class="profiles">
+          <a href="https://blog.csdn.net/sinat_16643223" target="_blank" rel="noopener noreferrer"><svg class="icon blog" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4.5Q8 3 12 5.5Q16 3 21 4.5V19Q16 17.5 12 20Q8 17.5 3 19ZM12 5.5V20"/></svg>CSDN博客<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a>
+          <a href="https://space.bilibili.com/411814359" target="_blank" rel="noopener noreferrer"><svg class="icon tv" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 2l4 4m6-4-4 4M5 6h14Q22 6 22 9V18Q22 21 19 21H5Q2 21 2 18V9Q2 6 5 6ZM8.5 12v3M15.5 12v3"/></svg>哔哩哔哩<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a>
+        </span>
+        <span class="wechat">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.6 16.2 4 18l.9-3.3A6 6 0 0 1 2 9.8C2 6 5.5 3 10 3c4.1 0 7.5 2.6 7.9 6M22 15c0 1.6-.8 3-2.1 4l.7 2.5-2.9-1.4c-.8.2-1.5.4-2.3.4C11.8 20.5 9 18 9 15s2.8-5.5 6.4-5.5C19.2 9.5 22 12 22 15Z"/><path stroke-linecap="round" stroke-width="2.2" d="M7.2 8.2h.01m5-.1h.01m1 5.9h.01m4.3 0h.01"/></svg>
+          微信公众号：<span class="wechat-target">
+            <button type="button" aria-label="诗晓涵SIG 公众号二维码" aria-expanded="false" aria-controls="wechat-card">诗晓涵SIG<svg class="icon qr-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4v4m-7-3v3h3m4-8v1"/></svg></button>
+            <span id="wechat-card" hidden><img src="docs/assets/wechat.jpg" width="172" height="172" alt="微信公众号「诗晓涵SIG」二维码"></span>
+          </span>
+        </span>
       </div>
       <span id="copy-status" role="status"></span>
     </div>
@@ -95,8 +104,24 @@ function home() {
     }
     setTimeout(() => status.textContent = '',1800);
   };
+  const wechat = $('.wechat-target'), account = wechat.querySelector('button');
+  account.onpointerenter = e => { if (e.pointerType === 'mouse') showWechat(true) };
+  wechat.onpointerleave = e => { if (e.pointerType === 'mouse') showWechat(false) };
+  account.onclick = e => showWechat(e.pointerType === 'mouse' || $('#wechat-card').hidden);
+  account.onblur = () => showWechat(false);
   terrain();
 }
+
+function showWechat(open) {
+  const card = $('#wechat-card');
+  if (!card || card.hidden === !open) return;
+  card.hidden = !open;
+  $('.wechat-target button').setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('.wechat-target')) showWechat(false);
+});
+
 function archive() {
   const years = unique(posts.map(p => p.date.slice(0,4)));
   return mainTitle('文章归档') + years.map(year =>
@@ -283,6 +308,7 @@ $('#find').onclick = () => { input.value = ''; search.showModal(); searchPosts()
 search.onclose = () => { ++searchId; clearTimeout(timer) };
 search.onclick = e => { if (e.target === search || e.target.closest('a')) search.close() };
 document.addEventListener('keydown',e => {
+  if (e.key === 'Escape') showWechat(false);
   if (e.key === '/' && !$('dialog[open]') && !e.ctrlKey && !e.metaKey) {
     e.preventDefault(); $('#find').click();
   }
