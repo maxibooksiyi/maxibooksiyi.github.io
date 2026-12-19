@@ -65,6 +65,7 @@ kbd {font:12px/18px Consolas,monospace;border:1px solid var(--line);border-radiu
 .card p {color:var(--soft);line-height:1.85;font-size:15px}
 .cover {width:28%;aspect-ratio:300/184;object-fit:cover;border-radius:10px}
 [data-theme=dark] .cover {filter:brightness(.82)}
+.feed [data-excerpt] {min-height:2lh}
 .card .cover {pointer-events:none}
 .meta {color:var(--soft);gap:21px;font-size:14px}
 .meta>* {gap:7px}
@@ -139,6 +140,7 @@ pre code.hljs {background:var(--bg);padding:16px}
   .hero canvas {width:62%;height:82%;right:-13%}
   .intro p {max-width:350px}
   .card {gap:22px}
+  .feed [data-excerpt] {min-height:3lh}
   .reading {display:block;max-width:760px}
   aside {display:none}
   details {display:block;background:var(--chip);border-radius:8px;padding:12px 18px;margin-bottom:24px}
@@ -181,6 +183,7 @@ pre code.hljs {background:var(--bg);padding:16px}
   .intro p {max-width:100%;font-size:14px}
   .eyebrow {font-size:11px}
   .card {padding:16px}
+  .feed [data-excerpt] {min-height:5lh}
   .cover {height:146px}
   .card h2 {font-size:19px}
   .meta {font-size:13px}

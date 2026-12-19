@@ -93,7 +93,7 @@ function home() {
     </div></div>
     </section>
     <section class="wrap feed"><div class="row"><h2>最新文章</h2>
-    <a href="#/archive">全部归档 ${icon('arrow')}</a></div>${cards(posts.slice(0,10))}</section>`;
+    <a href="#/archive">全部归档 ${icon('arrow')}</a></div>${cards(posts)}</section>`;
   $('#qq-group').onclick = async () => {
     const status = $('#copy-status');
     try {
@@ -164,8 +164,14 @@ function excerpt(markdown, title) {
   return chars.length > EXCERPT_LENGTH ? chars.slice(0, EXCERPT_LENGTH).join('').trimEnd() + '…' : result;
 }
 
-async function fillExcerpts() {
-  const pending = [...content.querySelectorAll('[data-excerpt]')];
+// The homepage lists every title, but an automatic excerpt needs a Markdown request.
+const excerptObserver = window.IntersectionObserver && new IntersectionObserver((entries, observer) => {
+  const nearby = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
+  nearby.forEach(el => observer.unobserve(el));
+  if (nearby.length) fillExcerpts(nearby);
+}, {rootMargin:'1000px 0px'});
+
+async function fillExcerpts(pending) {
   const byHref = new Map(posts.map(p => [p.href, p]));
   while (pending.length && pending[0].isConnected) {
     await Promise.all(pending.splice(0, 4).map(async el => {
@@ -174,6 +180,7 @@ async function fillExcerpts() {
       try {
         if (!post.summary) post.summary = excerpt(await source(post), post.title);
         el.textContent = post.summary;
+        el.removeAttribute('data-excerpt');
       } catch {
         // Leave the title and link available if the Markdown request fails.
         el.hidden = true;
@@ -206,6 +213,7 @@ function loadReader() {
 }
 async function route() {
   const current = ++generation;
+  excerptObserver?.disconnect();
   if (location.hash === '#/') {
     history.replaceState(history.state, '', location.pathname + location.search);
   }
@@ -246,7 +254,12 @@ async function route() {
     content.innerHTML = `<section class="wrap page">${html}</section>`;
     document.title = $('h1').textContent + ' · ' + site;
   }
-  fillExcerpts();
+  const excerpts = [...content.querySelectorAll('[data-excerpt]')];
+  if (excerptObserver && $('.feed')) {
+    excerpts.forEach(el => excerptObserver.observe(el));
+  } else if (excerpts.length) {
+    fillExcerpts(excerpts);
+  }
   document.querySelectorAll('.cover').forEach(img => img.onerror = () => img.remove());
   readingProgress();
 }
